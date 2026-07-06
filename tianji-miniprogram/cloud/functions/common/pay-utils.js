@@ -1,3 +1,5 @@
+const crypto = require('crypto');
+
 function generateOrderNo() {
   const now = new Date();
   const y = now.getFullYear();
@@ -32,10 +34,39 @@ function fail(message, code = -1) {
   return { code, message };
 }
 
+function verifySignature(event, apiKey) {
+  const sign = event.sign;
+  if (!sign) return false;
+
+  const sortedKeys = Object.keys(event)
+    .filter(k => k !== 'sign' && event[k] !== '' && event[k] !== undefined && event[k] !== null)
+    .sort();
+
+  const stringA = sortedKeys.map(k => `${k}=${event[k]}`).join('&');
+  const stringSignTemp = `${stringA}&key=${apiKey}`;
+
+  const signType = (event.signType || event.sign_type || 'MD5').toUpperCase();
+  let expectedSign;
+
+  if (signType === 'HMAC-SHA256') {
+    expectedSign = crypto.createHmac('sha256', apiKey).update(stringSignTemp, 'utf8').digest('hex').toUpperCase();
+  } else {
+    expectedSign = crypto.createHash('md5').update(stringSignTemp, 'utf8').digest('hex').toUpperCase();
+  }
+
+  return expectedSign === sign;
+}
+
+function isValidOrderNo(orderNo) {
+  return typeof orderNo === 'string' && /^TJ\d{14}$/.test(orderNo);
+}
+
 module.exports = {
   generateOrderNo,
   getTodayStr,
   addDays,
   success,
-  fail
+  fail,
+  verifySignature,
+  isValidOrderNo
 };
