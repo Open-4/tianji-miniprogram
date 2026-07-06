@@ -1,0 +1,192 @@
+.page-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #ffd700;
+  text-align: center;
+  margin-bottom: 12rpx;
+}
+
+.page-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #8a8a9a;
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.form-group {
+  margin-bottom: 24rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 26rpx;
+  color: #a29bfe;
+  margin-bottom: 12rpx;
+}
+
+.picker-value {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1rpx solid rgba(255, 215, 0, 0.2);
+  border-radius: 12rpx;
+  padding: 16rpx 24rpx;
+  color: #e0e0e0;
+  font-size: 28rpx;
+}
+
+.switch-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 四柱八字 */
+.pillars {
+  display: flex;
+  justify-content: space-around;
+  padding: 20rpx 0;
+}
+
+.pillar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.pillar-label {
+  font-size: 22rpx;
+  color: #8a8a9a;
+}
+
+.pillar-gan {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #ffd700;
+  width: 80rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  background: rgba(255, 215, 0, 0.1);
+  border-radius: 12rpx;
+  border: 1rpx solid rgba(255, 215, 0, 0.3);
+}
+
+.pillar-zhi {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #a29bfe;
+  width: 80rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  background: rgba(108, 92, 231, 0.1);
+  border-radius: 12rpx;
+  border: 1rpx solid rgba(108, 92, 231, 0.3);
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-around;
+}
+
+.info-item {
+  text-align: center;
+}
+
+.info-label {
+  display: block;
+  font-size: 22rpx;
+  color: #8a8a9a;
+  margin-bottom: 8rpx;
+}
+
+.info-value {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+/* 五行分布 */
+.wuxing-chart {
+  display: flex;
+  justify-content: space-around;
+  padding: 20rpx 0;
+}
+
+.wuxing-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.wuxing-bar-wrap {
+  width: 40rpx;
+  height: 200rpx;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20rpx;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.wuxing-bar {
+  width: 100%;
+  min-height: 10%;
+  border-radius: 20rpx;
+  transition: height 0.6s ease;
+}
+
+.wuxing-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #e0e0e0;
+}
+
+.wuxing-count {
+  font-size: 22rpx;
+  color: #8a8a9a;
+}
+
+.wuxing-percent {
+  font-size: 22rpx;
+  color: #ffd700;
+}
+
+.missing-info {
+  text-align: center;
+  padding: 20rpx 0 0;
+}
+
+.missing-label {
+  font-size: 26rpx;
+  color: #8a8a9a;
+}
+
+.missing-value {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.summary-text {
+  font-size: 28rpx;
+  color: #c0c0d0;
+  line-height: 1.8;
+}
+
+.action-row {
+  display: flex;
+  gap: 20rpx;
+}
+
+.recalc-row {
+  text-align: center;
+  padding: 30rpx 0;
+}
+
+.recalc-link {
+  font-size: 26rpx;
+  color: #a29bfe;
+  text-decoration: underline;
+}

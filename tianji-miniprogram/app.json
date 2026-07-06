@@ -1,0 +1,51 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/bazi/bazi",
+    "pages/community/community",
+    "pages/profile/profile",
+    "pages/ai-reading/ai-reading",
+    "pages/share-card/share-card"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#1a1a2e",
+    "navigationBarTitleText": "天机",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0f0f23",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8a8a9a",
+    "selectedColor": "#ffd700",
+    "backgroundColor": "#1a1a2e",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "运势",
+        "iconPath": "images/tab-fortune.png",
+        "selectedIconPath": "images/tab-fortune-active.png"
+      },
+      {
+        "pagePath": "pages/bazi/bazi",
+        "text": "八字",
+        "iconPath": "images/tab-bazi.png",
+        "selectedIconPath": "images/tab-bazi-active.png"
+      },
+      {
+        "pagePath": "pages/community/community",
+        "text": "社区",
+        "iconPath": "images/tab-community.png",
+        "selectedIconPath": "images/tab-community-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab-profile.png",
+        "selectedIconPath": "images/tab-profile-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

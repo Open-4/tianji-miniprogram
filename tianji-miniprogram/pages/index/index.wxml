@@ -1,0 +1,153 @@
+<view class="container">
+  <!-- 日期头部 -->
+  <view class="date-header">
+    <text class="date-text">{{today}}</text>
+    <text class="app-slogan">天机 · 洞察每日运势</text>
+  </view>
+
+  <!-- 未设置生辰信息 -->
+  <view wx:if="{{!hasBirthInfo}}" class="card card-gold welcome-card">
+    <view class="welcome-icon">☯</view>
+    <text class="welcome-title">欢迎来到天机</text>
+    <text class="welcome-desc">输入你的生辰信息，开启专属运势解读</text>
+    <button class="btn-primary" bindtap="showBirthInput">开始测算</button>
+  </view>
+
+  <!-- 运势卡片 -->
+  <view wx:if="{{hasBirthInfo && fortune}}" class="fortune-section">
+    <!-- 综合运势 -->
+    <view class="card card-gold">
+      <view class="fortune-header">
+        <view class="user-info-row">
+          <text class="user-name">{{baziResult.shengxiao}}·{{baziResult.xingzuo}}</text>
+          <text class="price-tag" wx:if="{{!fortune.unlocked}}">免费</text>
+        </view>
+        <view class="overall-rating">
+          <text class="rating-label">综合运势</text>
+          <view class="stars">
+            <text wx:for="{{5}}" wx:key="*this" class="star {{index < fortune.fortunes.overall ? 'star-filled' : 'star-empty'}}">★</text>
+          </view>
+        </view>
+      </view>
+      <text class="fortune-summary">{{fortune.summary}}</text>
+
+      <view class="divider"></view>
+
+      <!-- 五维运势 -->
+      <view class="fortune-dimensions">
+        <view class="fortune-item" wx:for="{{['career', 'wealth', 'love', 'health']}}" wx:key="*this">
+          <view class="fortune-item-header">
+            <text class="fortune-label">{{item === 'career' ? '事业' : item === 'wealth' ? '财运' : item === 'love' ? '感情' : '健康'}}</text>
+            <view class="stars small">
+              <text wx:for="{{5}}" wx:for-item="s" wx:key="*this" class="star {{index < fortune.fortunes[item] ? 'star-filled' : 'star-empty'}}">★</text>
+            </view>
+          </view>
+          <view class="fortune-bar">
+            <view class="fortune-bar-fill" style="width: {{fortune.fortunes[item] * 20}}%"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="divider"></view>
+
+      <!-- 幸运元素 -->
+      <view class="lucky-elements">
+        <view class="lucky-item">
+          <text class="lucky-icon">🎨</text>
+          <text class="lucky-label">幸运色</text>
+          <text class="lucky-value">{{fortune.luckyColor}}</text>
+        </view>
+        <view class="lucky-item">
+          <text class="lucky-icon">🔢</text>
+          <text class="lucky-label">幸运数</text>
+          <text class="lucky-value">{{fortune.luckyNumber}}</text>
+        </view>
+        <view class="lucky-item">
+          <text class="lucky-icon">🧭</text>
+          <text class="lucky-label">吉方位</text>
+          <text class="lucky-value">{{fortune.luckyDirection}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 每日宜忌 -->
+    <view class="card" wx:if="{{yiJi}}">
+      <text class="section-title">今日宜忌</text>
+      <view class="yiji-section">
+        <view class="yiji-col">
+          <text class="yiji-label yi-label">宜</text>
+          <view class="yiji-items">
+            <text wx:for="{{yiJi.yi}}" wx:key="*this" class="yiji-tag yi-tag">{{item}}</text>
+          </view>
+        </view>
+        <view class="yiji-col">
+          <text class="yiji-label ji-label">忌</text>
+          <view class="yiji-items">
+            <text wx:for="{{yiJi.ji}}" wx:key="*this" class="yiji-tag ji-tag">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- AI建议 -->
+    <view class="card">
+      <view class="section-header">
+        <text class="section-title">AI智能建议</text>
+        <text class="price-tag">¥1 解锁</text>
+      </view>
+      <view class="advice-list">
+        <text wx:for="{{fortune.advice}}" wx:key="*this" class="advice-item">• {{item}}</text>
+      </view>
+      <button class="btn-primary" bindtap="goToAiReading">深度AI解读 →</button>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-row">
+      <button class="btn-ghost" bindtap="goToShareCard">生成分享卡片</button>
+      <button class="btn-ghost" bindtap="goToBazi">查看完整八字</button>
+    </view>
+  </view>
+
+  <!-- 生辰信息输入弹窗 -->
+  <view class="modal-mask" wx:if="{{showBirthForm}}" bindtap="hideBirthForm">
+    <view class="modal-content" catchtap="">
+      <text class="modal-title">输入生辰信息</text>
+      <text class="modal-desc">请填写你的出生信息，我们将为你生成专属命盘</text>
+
+      <view class="form-group">
+        <text class="form-label">出生年份</text>
+        <picker mode="selector" range="{{yearRange}}" bindchange="onYearChange">
+          <view class="picker-value">{{birthYear ? birthYear + '年' : '请选择年份'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">出生月份</text>
+        <picker mode="selector" range="{{monthRange}}" bindchange="onMonthChange">
+          <view class="picker-value">{{birthMonth ? birthMonth + '月' : '请选择月份'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">出生日期</text>
+        <picker mode="selector" range="{{dayRange}}" bindchange="onDayChange">
+          <view class="picker-value">{{birthDay ? birthDay + '日' : '请选择日期'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">出生时辰</text>
+        <picker mode="selector" range="{{hourRange}}" bindchange="onHourChange">
+          <view class="picker-value">{{hourRange[birthHourIndex || 6] || '请选择时辰'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-group switch-group">
+        <text class="form-label">农历</text>
+        <switch checked="{{isLunar}}" bindchange="onLunarChange" color="#ffd700"/>
+      </view>
+
+      <button class="btn-primary" bindtap="saveBirthInfo" style="margin-top: 30rpx;">确认并开始测算</button>
+    </view>
+  </view>
+</view>

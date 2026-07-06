@@ -1,0 +1,125 @@
+<view class="container">
+  <!-- 输入区域 -->
+  <view wx:if="{{!showResult}}" class="card card-gold input-section">
+    <text class="page-title">八字速算</text>
+    <text class="page-desc">输入生辰，揭示你的命运密码</text>
+
+    <view class="form-group">
+      <text class="form-label">出生年份</text>
+      <picker mode="selector" range="{{yearRange}}" bindchange="onYearChange">
+        <view class="picker-value">{{birthYear || '请选择年份'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">出生月份</text>
+      <picker mode="selector" range="{{monthRange}}" bindchange="onMonthChange">
+        <view class="picker-value">{{birthMonth ? birthMonth + '月' : '请选择月份'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">出生日期</text>
+      <picker mode="selector" range="{{dayRange}}" bindchange="onDayChange">
+        <view class="picker-value">{{birthDay ? birthDay + '日' : '请选择日期'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">出生时辰</text>
+      <picker mode="selector" range="{{hourRange}}" value="{{birthHourIndex}}" bindchange="onHourChange">
+        <view class="picker-value">{{hourRange[birthHourIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-group switch-group">
+      <text class="form-label">农历</text>
+      <switch checked="{{isLunar}}" bindchange="onLunarChange" color="#ffd700"/>
+    </view>
+
+    <button class="btn-primary" bindtap="startCalculate" style="margin-top: 30rpx;">开始排盘</button>
+  </view>
+
+  <!-- 结果展示 -->
+  <view wx:if="{{showResult && baziResult}}" class="result-section">
+    <!-- 四柱八字 -->
+    <view class="card card-gold">
+      <text class="section-title">四柱八字</text>
+      <view class="pillars">
+        <view class="pillar">
+          <text class="pillar-label">年柱</text>
+          <text class="pillar-gan">{{baziResult.fourPillars.year[0]}}</text>
+          <text class="pillar-zhi">{{baziResult.fourPillars.year[1]}}</text>
+        </view>
+        <view class="pillar">
+          <text class="pillar-label">月柱</text>
+          <text class="pillar-gan">{{baziResult.fourPillars.month[0]}}</text>
+          <text class="pillar-zhi">{{baziResult.fourPillars.month[1]}}</text>
+        </view>
+        <view class="pillar">
+          <text class="pillar-label">日柱</text>
+          <text class="pillar-gan">{{baziResult.fourPillars.day[0]}}</text>
+          <text class="pillar-zhi">{{baziResult.fourPillars.day[1]}}</text>
+        </view>
+        <view class="pillar">
+          <text class="pillar-label">时柱</text>
+          <text class="pillar-gan">{{baziResult.fourPillars.hour[0]}}</text>
+          <text class="pillar-zhi">{{baziResult.fourPillars.hour[1]}}</text>
+        </view>
+      </view>
+
+      <view class="divider"></view>
+
+      <view class="info-row">
+        <view class="info-item">
+          <text class="info-label">生肖</text>
+          <text class="info-value text-gold">{{baziResult.shengxiao}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">星座</text>
+          <text class="info-value text-purple">{{baziResult.xingzuo}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">日主</text>
+          <text class="info-value text-gold">{{baziResult.dayMaster}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 五行分布 -->
+    <view class="card">
+      <text class="section-title">五行分布</text>
+      <view class="wuxing-chart">
+        <view class="wuxing-item" wx:for="{{wuxingPercent}}" wx:key="name">
+          <view class="wuxing-bar-wrap">
+            <view class="wuxing-bar" style="height: {{item.percent}}%; background: {{item.name === '金' ? '#ffd700' : item.name === '木' ? '#2ed573' : item.name === '水' ? '#3742fa' : item.name === '火' ? '#ff4757' : '#a29bfe'}};"></view>
+          </view>
+          <text class="wuxing-name">{{item.name}}</text>
+          <text class="wuxing-count">{{item.count}}个</text>
+          <text class="wuxing-percent">{{item.percent}}%</text>
+        </view>
+      </view>
+
+      <view wx:if="{{baziResult.missing.length > 0}}" class="missing-info">
+        <text class="missing-label">五行缺：</text>
+        <text class="missing-value text-gold">{{baziResult.missing.join('、')}}</text>
+      </view>
+      <view wx:else class="missing-info">
+        <text class="missing-label text-gold">五行俱全，平衡良好</text>
+      </view>
+    </view>
+
+    <!-- 命盘摘要 -->
+    <view class="card">
+      <text class="section-title">命盘摘要</text>
+      <text class="summary-text">日主{{baziResult.dayMaster}}属{{baziResult.dayMasterWuxing}}，{{baziResult.shengxiao}}年生人。{{baziResult.missing.length > 0 ? '五行缺' + baziResult.missing.join('、') + '，需注意调和平衡。' : '五行俱全，命局较为平衡。'}}</text>
+      <view class="action-row" style="margin-top: 30rpx;">
+        <button class="btn-primary" bindtap="goToAiReading">AI深度解读 ¥3</button>
+      </view>
+    </view>
+
+    <view class="recalc-row">
+      <text class="recalc-link" bindtap="resetForm">重新排盘</text>
+    </view>
+  </view>
+</view>

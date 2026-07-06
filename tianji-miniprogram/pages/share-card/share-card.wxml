@@ -1,0 +1,59 @@
+<view class="container">
+  <text class="page-title">生成分享卡片</text>
+
+  <!-- 卡片预览 -->
+  <view class="share-card" style="background: {{templates[templateIndex].bg}}; border-color: {{templates[templateIndex].accent}}40;">
+    <view class="card-top">
+      <text class="card-brand" style="color: {{templates[templateIndex].accent}};">天机</text>
+      <text class="card-date">{{baziResult.shengxiao}}·{{baziResult.xingzuo}}</text>
+    </view>
+
+    <view class="card-fortune">
+      <text class="card-fortune-label">今日运势</text>
+      <view class="card-stars">
+        <text wx:for="{{5}}" wx:key="*this" class="card-star {{index < fortune.fortunes.overall ? 'filled' : ''}}" style="color: {{index < fortune.fortunes.overall ? templates[templateIndex].accent : '#3a3a4e'}};">★</text>
+      </view>
+    </view>
+
+    <text class="card-summary" style="color: {{templates[templateIndex].accent}};">{{fortune.summary}}</text>
+
+    <view class="card-details">
+      <view class="card-detail-item">
+        <text class="detail-label">幸运色</text>
+        <text class="detail-value" style="color: {{templates[templateIndex].accent}};">{{fortune.luckyColor}}</text>
+      </view>
+      <view class="card-detail-item">
+        <text class="detail-label">幸运数</text>
+        <text class="detail-value" style="color: {{templates[templateIndex].accent}};">{{fortune.luckyNumber}}</text>
+      </view>
+      <view class="card-detail-item">
+        <text class="detail-label">吉方位</text>
+        <text class="detail-value" style="color: {{templates[templateIndex].accent}};">{{fortune.luckyDirection}}</text>
+      </view>
+    </view>
+
+    <view class="card-footer">
+      <text class="card-qr-hint">扫码查看你的专属运势</text>
+      <text class="card-brand-footer" style="color: {{templates[templateIndex].accent}};">天机 · AI玄学平台</text>
+    </view>
+  </view>
+
+  <!-- 模板选择 -->
+  <view class="template-section">
+    <text class="section-title">选择模板</text>
+    <view class="template-list">
+      <view class="template-item {{templateIndex === index ? 'selected' : ''}}" wx:for="{{templates}}" wx:key="name" bindtap="switchTemplate" data-index="{{index}}" style="border-color: {{item.accent}};">
+        <view class="template-preview" style="background: {{item.bg}};">
+          <view class="template-dot" style="background: {{item.accent}};"></view>
+        </view>
+        <text class="template-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn-primary" bindtap="saveToAlbum">保存到相册</button>
+    <button class="btn-secondary" open-type="share">分享给好友</button>
+  </view>
+</view>

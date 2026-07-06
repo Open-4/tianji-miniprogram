@@ -1,0 +1,142 @@
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #0f0f23;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 30rpx;
+  padding-bottom: 20rpx;
+}
+
+.msg-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 30rpx;
+  gap: 16rpx;
+}
+
+.msg-user {
+  flex-direction: row-reverse;
+}
+
+.msg-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 28rpx;
+  color: white;
+}
+
+.user-avatar {
+  background: linear-gradient(135deg, #ffd700, #ffaa00);
+  color: #1a1a2e;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.msg-bubble {
+  max-width: 70%;
+  padding: 24rpx;
+  border-radius: 20rpx;
+}
+
+.bubble-ai {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border: 1rpx solid rgba(108, 92, 231, 0.3);
+}
+
+.bubble-user {
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+}
+
+.msg-text {
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: #e0e0e0;
+  white-space: pre-wrap;
+}
+
+.typing {
+  color: #a29bfe;
+  animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.day-pass-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 30rpx;
+  background: linear-gradient(90deg, rgba(255, 215, 0, 0.1), rgba(108, 92, 231, 0.1));
+  border-top: 1rpx solid rgba(255, 215, 0, 0.2);
+}
+
+.day-pass-text {
+  font-size: 24rpx;
+  color: #ffd700;
+}
+
+.day-pass-btn {
+  font-size: 24rpx;
+  color: #1a1a2e;
+  background: #ffd700;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-weight: 600;
+}
+
+.chat-input-area {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background: #1a1a2e;
+  gap: 16rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.05);
+}
+
+.chat-input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1rpx solid rgba(255, 215, 0, 0.2);
+  border-radius: 36rpx;
+  padding: 16rpx 28rpx;
+  color: #e0e0e0;
+  font-size: 28rpx;
+}
+
+.send-btn {
+  background: rgba(255, 215, 0, 0.2);
+  color: #8a8a9a;
+  padding: 16rpx 28rpx;
+  border-radius: 36rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.send-btn.active {
+  background: linear-gradient(135deg, #ffd700, #ffaa00);
+  color: #1a1a2e;
+}
+
+.disclaimer-bar {
+  text-align: center;
+  padding: 12rpx;
+  background: #1a1a2e;
+}
+
+.disclaimer-bar text {
+  font-size: 20rpx;
+  color: #5a5a6a;
+}

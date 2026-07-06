@@ -1,0 +1,258 @@
+.date-header {
+  text-align: center;
+  padding: 20rpx 0 10rpx;
+}
+
+.date-text {
+  display: block;
+  font-size: 26rpx;
+  color: #8a8a9a;
+}
+
+.app-slogan {
+  display: block;
+  font-size: 22rpx;
+  color: #6c5ce7;
+  margin-top: 8rpx;
+}
+
+.welcome-card {
+  text-align: center;
+  padding: 80rpx 40rpx;
+}
+
+.welcome-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+}
+
+.welcome-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #ffd700;
+  margin-bottom: 16rpx;
+}
+
+.welcome-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #8a8a9a;
+  margin-bottom: 50rpx;
+}
+
+.fortune-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.user-info-row {
+  display: flex;
+  align-items: center;
+}
+
+.user-name {
+  font-size: 28rpx;
+  color: #a29bfe;
+  font-weight: 600;
+}
+
+.overall-rating {
+  text-align: right;
+}
+
+.rating-label {
+  font-size: 22rpx;
+  color: #8a8a9a;
+  display: block;
+}
+
+.stars {
+  display: flex;
+  gap: 4rpx;
+}
+
+.stars.small .star {
+  font-size: 22rpx;
+}
+
+.fortune-summary {
+  display: block;
+  font-size: 28rpx;
+  color: #e0e0e0;
+  line-height: 1.8;
+  margin-bottom: 10rpx;
+}
+
+.fortune-dimensions {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.fortune-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fortune-label {
+  font-size: 26rpx;
+  color: #e0e0e0;
+}
+
+.lucky-elements {
+  display: flex;
+  justify-content: space-around;
+}
+
+.lucky-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.lucky-icon {
+  font-size: 40rpx;
+}
+
+.lucky-label {
+  font-size: 22rpx;
+  color: #8a8a9a;
+}
+
+.lucky-value {
+  font-size: 26rpx;
+  color: #ffd700;
+  font-weight: 600;
+}
+
+.yiji-section {
+  display: flex;
+  gap: 30rpx;
+}
+
+.yiji-col {
+  flex: 1;
+}
+
+.yiji-label {
+  display: inline-block;
+  width: 48rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 26rpx;
+  font-weight: 700;
+  margin-bottom: 16rpx;
+}
+
+.yi-label {
+  background: rgba(46, 213, 115, 0.2);
+  color: #2ed573;
+}
+
+.ji-label {
+  background: rgba(255, 71, 87, 0.2);
+  color: #ff4757;
+}
+
+.yiji-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.yiji-tag {
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+.yi-tag {
+  background: rgba(46, 213, 115, 0.1);
+  color: #2ed573;
+}
+
+.ji-tag {
+  background: rgba(255, 71, 87, 0.1);
+  color: #ff4757;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.advice-list {
+  margin-bottom: 30rpx;
+}
+
+.advice-item {
+  display: block;
+  font-size: 26rpx;
+  color: #c0c0d0;
+  line-height: 2;
+}
+
+.action-row {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 10rpx;
+}
+
+.action-row .btn-ghost {
+  flex: 1;
+  font-size: 26rpx;
+  padding: 18rpx 0;
+}
+
+/* Modal */
+.modal-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #ffd700;
+  text-align: center;
+  margin-bottom: 12rpx;
+}
+
+.modal-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #8a8a9a;
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.form-group {
+  margin-bottom: 24rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 26rpx;
+  color: #a29bfe;
+  margin-bottom: 12rpx;
+}
+
+.picker-value {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1rpx solid rgba(255, 215, 0, 0.2);
+  border-radius: 12rpx;
+  padding: 16rpx 24rpx;
+  color: #e0e0e0;
+  font-size: 28rpx;
+}
+
+.switch-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
