@@ -4,6 +4,9 @@
 # Output directory
 _output/
 
+# Environment variables (sensitive)
+.env
+
 # Node
 node_modules/
 
