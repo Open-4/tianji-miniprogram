@@ -48,15 +48,33 @@
       <view class="match-form">
         <view class="match-input-group">
           <text class="match-label">你的生辰</text>
-          <input class="match-input" placeholder="年/月/日" type="number"/>
+          <input class="match-input" placeholder="年/月/日" type="number" value="{{birthInfo1}}" bindinput="onMatchInput1"/>
         </view>
         <view class="match-heart">❤</view>
         <view class="match-input-group">
           <text class="match-label">TA的生辰</text>
-          <input class="match-input" placeholder="年/月/日" type="number"/>
+          <input class="match-input" placeholder="年/月/日" type="number" value="{{birthInfo2}}" bindinput="onMatchInput2"/>
         </view>
       </view>
-      <button class="btn-primary" style="margin-top: 30rpx;">查看缘分 ¥2</button>
+      <button class="btn-primary" style="margin-top: 30rpx;" bindtap="doMatch">查看缘分 ¥2</button>
+    </view>
+
+    <!-- 匹配结果 -->
+    <view class="card card-gold match-result-card" wx:if="{{matchResult}}">
+      <view class="match-score-circle">
+        <text class="match-score-num">{{matchResult.score}}</text>
+        <text class="match-score-label">缘分指数</text>
+      </view>
+      <text class="match-level">{{matchResult.level}}</text>
+      <text class="match-comment">{{matchResult.comment}}</text>
+      <view class="match-detail-row">
+        <text class="match-detail-label">你的日主</text>
+        <text class="match-detail-value">{{matchResult.bazi1.dayMaster}}（{{matchResult.bazi1.dayMasterWuxing}}）</text>
+      </view>
+      <view class="match-detail-row">
+        <text class="match-detail-label">TA的日主</text>
+        <text class="match-detail-value">{{matchResult.bazi2.dayMaster}}（{{matchResult.bazi2.dayMasterWuxing}}）</text>
+      </view>
     </view>
   </view>
 
