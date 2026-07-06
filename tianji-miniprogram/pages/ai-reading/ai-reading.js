@@ -1,6 +1,8 @@
 const aiEngine = require('../../utils/ai-engine');
 const store = require('../../utils/store');
 
+const SEND_COOLDOWN_MS = 2000;
+
 Page({
   data: {
     messages: [],
@@ -9,7 +11,8 @@ Page({
     baziResult: null,
     hasBirthInfo: false,
     freeCount: 1,
-    usedCount: 0
+    usedCount: 0,
+    lastSendTime: 0
   },
 
   onLoad(options) {
@@ -32,7 +35,7 @@ Page({
   },
 
   generateGreeting(bazi) {
-    return `你好！我是天机AI命理师。\n\n根据你的八字命盘，日主${bazi.dayMaster}属${bazi.dayMasterWuxing}，${bazi.missing.length > 0 ? '五行缺' + bazi.missing.join('、') : '五行俱全'}。\n\n你可以问我关于事业、财运、感情、健康等方面的问题，每次解读仅需1元。也可以购买日卡（5元）无限追问。\n\n请问你想了解什么？`;
+    return '你好！我是天机AI命理师。\n\n根据你的八字命盘，日主' + bazi.dayMaster + '属' + bazi.dayMasterWuxing + '，' + (bazi.missing.length > 0 ? '五行缺' + bazi.missing.join('、') : '五行俱全') + '。\n\n你可以问我关于事业、财运、感情、健康等方面的问题，每次解读仅需1元。也可以购买日卡（5元）无限追问。\n\n请问你想了解什么？';
   },
 
   onInput(e) {
@@ -40,6 +43,17 @@ Page({
   },
 
   sendMessage() {
+    if (this.data.loading) {
+      wx.showToast({ title: '请等待回复', icon: 'none' });
+      return;
+    }
+
+    const now = Date.now();
+    if (now - this.data.lastSendTime < SEND_COOLDOWN_MS) {
+      wx.showToast({ title: '发送太频繁', icon: 'none' });
+      return;
+    }
+
     const content = this.data.inputValue.trim();
     if (!content) return;
 
@@ -48,19 +62,30 @@ Page({
       return;
     }
 
+    if (content.length > 200) {
+      wx.showToast({ title: '问题不能超过200字', icon: 'none' });
+      return;
+    }
+
     const messages = [...this.data.messages, { role: 'user', content }];
-    this.setData({ messages, inputValue: '', loading: true });
+    this.setData({ messages, inputValue: '', loading: true, lastSendTime: now });
 
     setTimeout(() => {
-      const reply = aiEngine.generateAIReading('general', this.data.baziResult, content);
-      messages.push({ role: 'assistant', content: reply });
-      this.setData({ messages, loading: false, usedCount: this.data.usedCount + 1 });
+      try {
+        const reply = aiEngine.generateAIReading('general', this.data.baziResult, content);
+        messages.push({ role: 'assistant', content: reply });
+        this.setData({ messages, loading: false, usedCount: this.data.usedCount + 1 });
 
-      store.addHistory({
-        type: 'ai_reading',
-        question: content,
-        answer: reply
-      });
+        store.addHistory({
+          type: 'ai_reading',
+          question: content,
+          answer: reply
+        });
+      } catch (err) {
+        console.error('AI reading error:', err);
+        messages.push({ role: 'assistant', content: '抱歉，解读过程出现问题，请稍后重试。' });
+        this.setData({ messages, loading: false });
+      }
     }, 1500);
   },
 
