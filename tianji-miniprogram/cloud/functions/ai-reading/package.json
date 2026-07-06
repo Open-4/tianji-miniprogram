@@ -1,0 +1,9 @@
+{
+  "name": "ai-reading",
+  "version": "1.0.0",
+  "description": "AI解读云函数 - LLM驱动的运势解读服务",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
