@@ -1,0 +1,16 @@
+{
+  "name": "alertChecker",
+  "version": "1.0.0",
+  "description": "天机线上监控告警检查器",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  },
+  "triggers": [
+    {
+      "name": "alertTimer",
+      "type": "timer",
+      "config": "*/5 * * * * * *"
+    }
+  ]
+}

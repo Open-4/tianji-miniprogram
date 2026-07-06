@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "bazi_profiles",
+  "description": "天机小程序八字档案表",
+  "type": "object",
+  "required": ["userId", "birthInfo", "fourPillars", "fiveElements", "missingElements", "dayMaster", "zodiac", "westernZodiac", "createdAt"],
+  "properties": {
+    "_id": {
+      "type": "string",
+      "description": "主键，自动生成"
+    },
+    "userId": {
+      "type": "string",
+      "description": "所属用户openid"
+    },
+    "name": {
+      "type": "string",
+      "default": "",
+      "description": "档案名（如'我的''爸爸'）"
+    },
+    "birthInfo": {
+      "type": "object",
+      "description": "出生信息",
+      "properties": {
+        "year": { "type": "integer", "description": "出生年" },
+        "month": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "day": { "type": "integer", "minimum": 1, "maximum": 31 },
+        "hour": { "type": "integer", "minimum": 0, "maximum": 23 },
+        "calendarType": { "type": "string", "enum": ["solar", "lunar"], "default": "solar" }
+      },
+      "required": ["year", "month", "day", "hour", "calendarType"]
+    },
+    "fourPillars": {
+      "type": "object",
+      "description": "四柱（年月日时柱）",
+      "properties": {
+        "year": {
+          "type": "object",
+          "properties": {
+            "stem": { "type": "string", "description": "天干" },
+            "branch": { "type": "string", "description": "地支" }
+          }
+        },
+        "month": {
+          "type": "object",
+          "properties": {
+            "stem": { "type": "string" },
+            "branch": { "type": "string" }
+          }
+        },
+        "day": {
+          "type": "object",
+          "properties": {
+            "stem": { "type": "string" },
+            "branch": { "type": "string" }
+          }
+        },
+        "hour": {
+          "type": "object",
+          "properties": {
+            "stem": { "type": "string" },
+            "branch": { "type": "string" }
+          }
+        }
+      }
+    },
+    "fiveElements": {
+      "type": "object",
+      "description": "五行分布",
+      "properties": {
+        "gold": { "type": "number", "description": "金" },
+        "wood": { "type": "number", "description": "木" },
+        "water": { "type": "number", "description": "水" },
+        "fire": { "type": "number", "description": "火" },
+        "earth": { "type": "number", "description": "土" }
+      },
+      "required": ["gold", "wood", "water", "fire", "earth"]
+    },
+    "missingElements": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["gold", "wood", "water", "fire", "earth"] },
+      "description": "缺失五行列表"
+    },
+    "dayMaster": {
+      "type": "string",
+      "description": "日主（如'甲木'）"
+    },
+    "naYin": {
+      "type": "string",
+      "default": "",
+      "description": "纳音五行"
+    },
+    "zodiac": {
+      "type": "string",
+      "description": "生肖"
+    },
+    "westernZodiac": {
+      "type": "string",
+      "description": "星座"
+    },
+    "isDefault": {
+      "type": "boolean",
+      "default": false,
+      "description": "是否默认档案"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "创建时间"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "更新时间"
+    }
+  },
+  "indexes": [
+    { "name": "userId", "fields": ["userId"] },
+    { "name": "userId_createdAt", "fields": ["userId", "createdAt desc"] }
+  ]
+}

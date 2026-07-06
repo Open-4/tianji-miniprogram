@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "daily_fortune_cache",
+  "description": "天机小程序每日运势缓存表",
+  "type": "object",
+  "required": ["cacheKey", "date", "dayGanZhi", "fortuneData", "aiSummary", "createdAt", "expiresAt"],
+  "properties": {
+    "_id": {
+      "type": "string",
+      "description": "主键，自动生成"
+    },
+    "cacheKey": {
+      "type": "string",
+      "description": "缓存键（日柱+日期），唯一"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "日期 YYYY-MM-DD"
+    },
+    "dayGanZhi": {
+      "type": "string",
+      "description": "用户日柱"
+    },
+    "fortuneData": {
+      "type": "object",
+      "description": "运势数据",
+      "properties": {
+        "overall": { "type": "integer" },
+        "career": { "type": "integer" },
+        "wealth": { "type": "integer" },
+        "love": { "type": "integer" },
+        "health": { "type": "integer" },
+        "luckyColor": { "type": "string" },
+        "luckyNumber": { "type": "integer" },
+        "luckyDirection": { "type": "string" }
+      }
+    },
+    "aiSummary": {
+      "type": "string",
+      "description": "AI生成的运势摘要"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "创建时间"
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "过期时间（次日凌晨），TTL索引自动清理"
+    }
+  },
+  "indexes": [
+    { "name": "cache_key", "fields": ["cacheKey"], "unique": true },
+    { "name": "expires_at", "fields": ["expiresAt"] }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "reportMetrics",
+  "version": "1.0.0",
+  "description": "客户端监控指标上报接口",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
