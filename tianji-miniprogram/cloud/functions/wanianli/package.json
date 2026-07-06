@@ -1,0 +1,9 @@
+{
+  "name": "wanianli",
+  "version": "1.0.0",
+  "description": "万年历云函数 - 农历公历互转(1900-2100) + 24节气 + 闰月",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
