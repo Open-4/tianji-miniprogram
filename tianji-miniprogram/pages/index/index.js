@@ -1,6 +1,9 @@
 const baziUtil = require('../../utils/bazi');
 const store = require('../../utils/store');
 
+const YEAR_MIN = 1900;
+const YEAR_MAX = 2026;
+
 Page({
   data: {
     hasBirthInfo: false,
@@ -28,7 +31,7 @@ Page({
     const now = new Date();
     const weekDays = ['日', '一', '二', '三', '四', '五', '六'];
     const years = [];
-    for (let i = 1940; i <= 2026; i++) years.push(i + '年');
+    for (let i = YEAR_MIN; i <= YEAR_MAX; i++) years.push(i + '年');
     const months = [];
     for (let i = 1; i <= 12; i++) months.push(i + '月');
     const days = [];
@@ -72,19 +75,55 @@ Page({
     this.setData({ showBirthForm: false });
   },
 
+  validateDate(year, month, day) {
+    if (!Number.isInteger(year) || year < YEAR_MIN || year > YEAR_MAX) {
+      return '年份需在' + YEAR_MIN + '-' + YEAR_MAX + '之间';
+    }
+    if (!Number.isInteger(month) || month < 1 || month > 12) {
+      return '月份需在1-12之间';
+    }
+    if (!Number.isInteger(day) || day < 1) {
+      return '日期不合法';
+    }
+    const daysInMonth = new Date(year, month, 0).getDate();
+    if (day > daysInMonth) {
+      return year + '年' + month + '月最多' + daysInMonth + '天';
+    }
+    const inputDate = new Date(year, month - 1, day);
+    const now = new Date();
+    if (inputDate > now) {
+      return '不能使用未来日期';
+    }
+    return null;
+  },
+
   saveBirthInfo() {
     const { birthYear, birthMonth, birthDay, birthHour, isLunar } = this.data;
-    if (!birthYear || !birthMonth || !birthDay) {
+
+    const year = parseInt(birthYear);
+    const month = parseInt(birthMonth);
+    const day = parseInt(birthDay);
+    const hour = parseInt(birthHour || 12);
+
+    if (!year || !month || !day) {
       wx.showToast({ title: '请填写完整信息', icon: 'none' });
       return;
     }
+
+    const error = this.validateDate(year, month, day);
+    if (error) {
+      wx.showToast({ title: error, icon: 'none' });
+      return;
+    }
+
     const info = {
-      year: parseInt(birthYear),
-      month: parseInt(birthMonth),
-      day: parseInt(birthDay),
-      hour: parseInt(birthHour || 12),
+      year,
+      month,
+      day,
+      hour,
       isLunar: isLunar || false
     };
+
     store.setUserBirthInfo(info);
     this.setData({ hasBirthInfo: true, birthInfo: info, showBirthForm: false });
     this.loadFortune();
@@ -100,7 +139,10 @@ Page({
     this.setData({ birthDay: parseInt(e.detail.value) + 1 });
   },
   onHourChange(e) {
-    this.setData({ birthHour: parseInt(e.detail.value) * 2 });
+    this.setData({
+      birthHourIndex: parseInt(e.detail.value),
+      birthHour: parseInt(e.detail.value) * 2
+    });
   },
   onLunarChange(e) {
     this.setData({ isLunar: e.detail.value.length > 0 });
@@ -110,22 +152,36 @@ Page({
     const info = this.data.birthInfo;
     if (!info) return;
 
-    const now = new Date();
-    const bazi = baziUtil.calculateBazi(info.year, info.month, info.day, info.hour);
-    const fortune = baziUtil.getFortuneFromBazi(bazi, now);
-    const yiJi = baziUtil.getYiJi(bazi, now);
+    this.setData({ loading: true });
 
-    this.setData({
-      baziResult: bazi,
-      fortune: fortune,
-      yiJi: yiJi
-    });
+    try {
+      const now = new Date();
+      const bazi = baziUtil.calculateBazi(info.year, info.month, info.day, info.hour);
+      const fortune = baziUtil.getFortuneFromBazi(bazi, now);
+      const yiJi = baziUtil.getYiJi(bazi, now);
 
-    store.addHistory({
-      type: 'daily_fortune',
-      bazi: bazi,
-      fortune: fortune
-    });
+      this.setData({
+        baziResult: bazi,
+        fortune: fortune,
+        yiJi: yiJi,
+        loading: false
+      });
+
+      store.addHistory({
+        type: 'daily_fortune',
+        bazi: bazi,
+        fortune: fortune
+      });
+    } catch (err) {
+      console.error('loadFortune error:', err);
+      this.setData({ loading: false });
+      wx.showToast({ title: '运势加载失败', icon: 'none' });
+    }
+  },
+
+  onPullDownRefresh() {
+    this.loadFortune();
+    wx.stopPullDownRefresh();
   },
 
   goToAiReading() {
@@ -143,7 +199,8 @@ Page({
   onShareAppMessage() {
     return {
       title: '天机 - AI智能运势，每日为你指点迷津',
-      path: '/pages/index/index'
+      path: '/pages/index/index',
+      imageUrl: '/images/share-fortune.png'
     };
   }
 });

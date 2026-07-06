@@ -48,15 +48,38 @@
       <view class="match-form">
         <view class="match-input-group">
           <text class="match-label">你的生辰</text>
-          <input class="match-input" placeholder="年/月/日" type="number"/>
+          <input class="match-input" placeholder="YYYY/MM/DD HH" value="{{birthInfo1}}" bindinput="onMatchInput1" type="number"/>
         </view>
         <view class="match-heart">❤</view>
         <view class="match-input-group">
           <text class="match-label">TA的生辰</text>
-          <input class="match-input" placeholder="年/月/日" type="number"/>
+          <input class="match-input" placeholder="YYYY/MM/DD HH" value="{{birthInfo2}}" bindinput="onMatchInput2" type="number"/>
         </view>
       </view>
-      <button class="btn-primary" style="margin-top: 30rpx;">查看缘分 ¥2</button>
+      <button class="btn-primary" style="margin-top: 30rpx;" bindtap="doMatch">查看缘分 ¥2</button>
+    </view>
+
+    <!-- 匹配结果 -->
+    <view wx:if="{{matchResult}}" class="match-result">
+      <view class="result-header">
+        <text class="result-score">{{matchResult.score}}分</text>
+        <text class="result-level {{matchResult.level}}">{{matchResult.levelText}}</text>
+      </view>
+      <view class="result-details">
+        <view class="detail-row">
+          <text class="detail-label">五行互补</text>
+          <text class="detail-value">{{matchResult.wuxingScore}}/40</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">生肖六合</text>
+          <text class="detail-value">{{matchResult.zodiacBonus > 0 ? '+' + matchResult.zodiacBonus : 0}}分</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">缺失互补</text>
+          <text class="detail-value">{{matchResult.missingBonus > 0 ? '+' + matchResult.missingBonus : 0}}分</text>
+        </view>
+      </view>
+      <text class="result-advice">{{matchResult.advice}}</text>
     </view>
   </view>
 
