@@ -1,0 +1,9 @@
+{
+  "name": "wanianli",
+  "version": "1.0.0",
+  "description": "万年历云函数 - 农历公历转换、24节气计算",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
