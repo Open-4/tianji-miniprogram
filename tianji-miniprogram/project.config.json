@@ -39,6 +39,7 @@
       "outputPath": ""
     }
   },
+  "cloudfunctionRoot": "cloud/functions/",
   "compileType": "miniprogram",
   "libVersion": "3.3.4",
   "appid": "wx0c06c3ef64badfaa",

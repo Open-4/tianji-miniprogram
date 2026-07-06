@@ -1,0 +1,9 @@
+{
+  "name": "getCoinBalance",
+  "version": "1.0.0",
+  "description": "查询天机币余额与交易记录",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

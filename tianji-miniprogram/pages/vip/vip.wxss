@@ -1,0 +1,152 @@
+.vip-page {
+  min-height: 100vh;
+  background: #0f0f23;
+  color: #e0e0e0;
+  padding: 40rpx 30rpx;
+}
+
+.header {
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+.title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  color: #8a8a9a;
+  margin-top: 16rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ffd700;
+  margin-bottom: 24rpx;
+}
+
+.benefits-section {
+  margin-top: 40rpx;
+}
+
+.benefit-list {
+  background: #1a1a2e;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #2a2a3e;
+}
+
+.benefit-item:last-child {
+  border-bottom: none;
+}
+
+.benefit-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.benefit-info {
+  flex: 1;
+}
+
+.benefit-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #e0e0e0;
+  display: block;
+}
+
+.benefit-desc {
+  font-size: 24rpx;
+  color: #8a8a9a;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.plans-section {
+  margin-top: 40rpx;
+}
+
+.plan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.plan-item {
+  background: #1a1a2e;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+  position: relative;
+  border: 2rpx solid transparent;
+}
+
+.plan-item.highlight {
+  border-color: #ffd700;
+}
+
+.plan-tag {
+  position: absolute;
+  top: -2rpx;
+  right: 20rpx;
+  background: #ffd700;
+  color: #1a1a2e;
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 0 0 8rpx 8rpx;
+  font-weight: bold;
+}
+
+.plan-info {
+  flex: 1;
+}
+
+.plan-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #e0e0e0;
+  display: block;
+}
+
+.plan-duration {
+  font-size: 24rpx;
+  color: #8a8a9a;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.plan-price {
+  margin: 0 30rpx;
+}
+
+.price-symbol {
+  font-size: 24rpx;
+  color: #ffd700;
+}
+
+.price-value {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+.plan-buy {
+  background: linear-gradient(135deg, #ffd700, #ffaa00);
+  color: #1a1a2e;
+  font-size: 26rpx;
+  font-weight: bold;
+  padding: 16rpx 32rpx;
+  border-radius: 40rpx;
+}

@@ -1,0 +1,44 @@
+<view class="vip-page">
+  <view class="header">
+    <view class="title">开通VIP会员</view>
+    <view class="subtitle" wx:if="{{currentVip && currentVip.isVip}}">
+      当前等级: {{currentVip.level === 2 ? '黄金会员' : '白银会员'}}
+      | 到期: {{currentVip.expireDate}}
+    </view>
+    <view class="subtitle" wx:else>解锁全部AI玄学功能</view>
+  </view>
+
+  <view class="benefits-section">
+    <view class="section-title">会员权益</view>
+    <view class="benefit-list">
+      <view class="benefit-item" wx:for="{{benefits}}" wx:key="title">
+        <text class="benefit-icon">{{item.icon}}</text>
+        <view class="benefit-info">
+          <text class="benefit-title">{{item.title}}</text>
+          <text class="benefit-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="plans-section">
+    <view class="section-title">选择套餐</view>
+    <view class="plan-list">
+      <view class="plan-item {{item.tag === '最划算' ? 'highlight' : ''}}"
+            wx:for="{{plans}}" wx:key="skuId">
+        <view class="plan-tag" wx:if="{{item.tag}}">{{item.tag}}</view>
+        <view class="plan-info">
+          <text class="plan-name">{{item.name}}</text>
+          <text class="plan-duration">{{item.duration}}</text>
+        </view>
+        <view class="plan-price">
+          <text class="price-symbol">¥</text>
+          <text class="price-value">{{item.price}}</text>
+        </view>
+        <view class="plan-buy" data-skuid="{{item.skuId}}" bindtap="buyVip">
+          立即购买
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,9 @@
+{
+  "name": "checkVip",
+  "version": "1.0.0",
+  "description": "VIP状态检查与配额管理",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

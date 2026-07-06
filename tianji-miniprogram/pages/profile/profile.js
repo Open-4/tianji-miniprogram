@@ -1,4 +1,5 @@
 const store = require('../../utils/store');
+const { getCoinBalance } = require('../../utils/payment');
 
 Page({
   data: {
@@ -32,13 +33,46 @@ Page({
       profile,
       history: history.slice(0, 10),
       birthInfo,
-      hasBirthInfo: !!birthInfo,
-      vipInfo: {
-        level: profile.vipLevel || 0,
-        balance: profile.balance || 0,
-        levelName: profile.vipLevel >= 2 ? '黄金会员' : profile.vipLevel >= 1 ? '白银会员' : '普通用户'
-      }
+      hasBirthInfo: !!birthInfo
     });
+
+    this.loadCloudData();
+  },
+
+  async loadCloudData() {
+    try {
+      const coinRes = await getCoinBalance();
+      if (coinRes.code === 0) {
+        const balance = coinRes.data.balance;
+        const profile = store.getUserProfile();
+        store.updateUserProfile({ balance });
+        this.setData({
+          'vipInfo.balance': balance
+        });
+      }
+    } catch (e) {
+      console.error('loadCloudData error:', e);
+    }
+
+    try {
+      const vipRes = await wx.cloud.callFunction({
+        name: 'checkVip',
+        data: { action: 'fortune_reading' }
+      });
+      if (vipRes.result && vipRes.result.code === 0) {
+        const data = vipRes.result.data;
+        const level = data.level || 0;
+        const levelName = level >= 2 ? '黄金会员' : level >= 1 ? '白银会员' : '普通用户';
+        store.updateUserProfile({ vipLevel: level });
+        this.setData({
+          'vipInfo.level': level,
+          'vipInfo.levelName': levelName,
+          'vipInfo.expireDate': data.expireDate || null
+        });
+      }
+    } catch (e) {
+      console.error('loadVipData error:', e);
+    }
   },
 
   editBirthInfo() {
@@ -54,11 +88,11 @@ Page({
   },
 
   recharge() {
-    wx.showToast({ title: '充值功能开发中', icon: 'none' });
+    wx.navigateTo({ url: '/pages/recharge/recharge' });
   },
 
   subscribe() {
-    wx.showToast({ title: '会员功能即将上线', icon: 'none' });
+    wx.navigateTo({ url: '/pages/vip/vip' });
   },
 
   onShareAppMessage() {
