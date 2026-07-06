@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "comments",
+  "description": "天机小程序评论表",
+  "type": "object",
+  "required": ["postId", "userId", "authorName", "content", "likeCount", "status", "createdAt"],
+  "properties": {
+    "_id": {
+      "type": "string",
+      "description": "主键，自动生成"
+    },
+    "postId": {
+      "type": "string",
+      "description": "所属帖子ID"
+    },
+    "userId": {
+      "type": "string",
+      "description": "评论者openid"
+    },
+    "authorName": {
+      "type": "string",
+      "description": "评论者昵称"
+    },
+    "content": {
+      "type": "string",
+      "minLength": 1,
+      "description": "评论内容"
+    },
+    "parentId": {
+      "type": ["string", "null"],
+      "default": null,
+      "description": "回复目标评论ID（楼中楼）"
+    },
+    "likeCount": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "点赞数"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "deleted"],
+      "default": "active",
+      "description": "评论状态"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "创建时间"
+    }
+  },
+  "indexes": [
+    { "name": "postId", "fields": ["postId"] },
+    { "name": "postId_createdAt", "fields": ["postId", "createdAt"] },
+    { "name": "userId", "fields": ["userId"] }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "users",
+  "description": "天机小程序用户表",
+  "type": "object",
+  "required": ["_id", "nickname", "vipLevel", "coins", "freeAiQuota", "freeAiUsed", "createdAt", "updatedAt", "lastLoginAt"],
+  "properties": {
+    "_id": {
+      "type": "string",
+      "description": "主键，使用微信openid"
+    },
+    "nickname": {
+      "type": "string",
+      "default": "天机用户",
+      "description": "用户昵称"
+    },
+    "avatarUrl": {
+      "type": "string",
+      "default": "",
+      "description": "头像URL"
+    },
+    "unionid": {
+      "type": ["string", "null"],
+      "default": null,
+      "description": "微信unionid"
+    },
+    "gender": {
+      "type": "integer",
+      "enum": [0, 1, 2],
+      "default": 0,
+      "description": "性别 0未知 1男 2女"
+    },
+    "phone": {
+      "type": ["string", "null"],
+      "default": null,
+      "description": "手机号（加密存储）"
+    },
+    "vipLevel": {
+      "type": "integer",
+      "enum": [0, 1, 2, 3],
+      "default": 0,
+      "description": "VIP等级 0普通 1白银 2黄金 3钻石"
+    },
+    "vipExpireAt": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "default": null,
+      "description": "VIP到期时间"
+    },
+    "coins": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "天机币余额"
+    },
+    "freeAiQuota": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 3,
+      "description": "每日免费AI解读次数"
+    },
+    "freeAiUsed": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "今日已用免费次数"
+    },
+    "birthInfo": {
+      "type": ["object", "null"],
+      "description": "出生信息",
+      "properties": {
+        "year": { "type": "integer", "description": "出生年" },
+        "month": { "type": "integer", "minimum": 1, "maximum": 12, "description": "出生月" },
+        "day": { "type": "integer", "minimum": 1, "maximum": 31, "description": "出生日" },
+        "hour": { "type": "integer", "minimum": 0, "maximum": 23, "description": "出生时" },
+        "calendarType": { "type": "string", "enum": ["solar", "lunar"], "default": "solar", "description": "历法类型" }
+      },
+      "required": ["year", "month", "day", "hour", "calendarType"]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "注册时间"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "更新时间"
+    },
+    "lastLoginAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "最后登录时间"
+    }
+  },
+  "indexes": [
+    { "name": "openid", "fields": ["_id"], "unique": true },
+    { "name": "vipLevel", "fields": ["vipLevel"] },
+    { "name": "createdAt", "fields": ["createdAt"], "direction": "desc" }
+  ]
+}

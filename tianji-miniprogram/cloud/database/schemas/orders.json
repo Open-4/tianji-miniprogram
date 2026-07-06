@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "orders",
+  "description": "天机小程序订单表",
+  "type": "object",
+  "required": ["orderNo", "userId", "productId", "productName", "productType", "payChannel", "status", "createdAt"],
+  "properties": {
+    "_id": {
+      "type": "string",
+      "description": "主键，自动生成"
+    },
+    "orderNo": {
+      "type": "string",
+      "description": "订单号（唯一），格式: TJ{timestamp}{random}"
+    },
+    "userId": {
+      "type": "string",
+      "description": "用户openid"
+    },
+    "productId": {
+      "type": "string",
+      "description": "商品ID"
+    },
+    "productName": {
+      "type": "string",
+      "description": "商品名称"
+    },
+    "productType": {
+      "type": "string",
+      "enum": ["single", "day_pass", "month_pass", "year_pass", "coin_pack"],
+      "description": "商品类型"
+    },
+    "amountCny": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "金额（分）"
+    },
+    "coinAmount": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "天机币数量（充值类）"
+    },
+    "payChannel": {
+      "type": "string",
+      "enum": ["wechat", "coin"],
+      "description": "支付渠道"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "paid", "failed", "refunded"],
+      "default": "pending",
+      "description": "订单状态"
+    },
+    "wxTransactionId": {
+      "type": ["string", "null"],
+      "default": null,
+      "description": "微信支付交易号"
+    },
+    "paidAt": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "default": null,
+      "description": "支付时间"
+    },
+    "refundAt": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "default": null,
+      "description": "退款时间"
+    },
+    "refundAmount": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "default": null,
+      "description": "退款金额（分）"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "创建时间"
+    }
+  },
+  "indexes": [
+    { "name": "orderNo", "fields": ["orderNo"], "unique": true },
+    { "name": "userId", "fields": ["userId"] },
+    { "name": "userId_status", "fields": ["userId", "status"] },
+    { "name": "wxTransactionId", "fields": ["wxTransactionId"] },
+    { "name": "createdAt", "fields": ["createdAt desc"] }
+  ]
+}

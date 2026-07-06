@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "reading_history",
+  "description": "天机小程序解读历史表",
+  "type": "object",
+  "required": ["userId", "baziProfileId", "type", "answer", "coinCost", "isFree", "createdAt"],
+  "properties": {
+    "_id": {
+      "type": "string",
+      "description": "主键，自动生成"
+    },
+    "userId": {
+      "type": "string",
+      "description": "用户openid"
+    },
+    "baziProfileId": {
+      "type": "string",
+      "description": "关联八字档案ID"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["daily_fortune", "bazi_detail", "ai_chat", "match"],
+      "description": "解读类型"
+    },
+    "question": {
+      "type": ["string", "null"],
+      "default": null,
+      "description": "用户问题（AI对话类）"
+    },
+    "answer": {
+      "type": "string",
+      "description": "AI解读内容"
+    },
+    "fortuneData": {
+      "type": ["object", "null"],
+      "description": "运势数据（每日运势类）",
+      "properties": {
+        "overall": { "type": "integer" },
+        "career": { "type": "integer" },
+        "wealth": { "type": "integer" },
+        "love": { "type": "integer" },
+        "health": { "type": "integer" },
+        "luckyColor": { "type": "string" },
+        "luckyNumber": { "type": "integer" },
+        "luckyDirection": { "type": "string" },
+        "summary": { "type": "string" }
+      }
+    },
+    "coinCost": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "消耗天机币"
+    },
+    "isFree": {
+      "type": "boolean",
+      "default": false,
+      "description": "是否免费"
+    },
+    "modelUsed": {
+      "type": ["string", "null"],
+      "default": null,
+      "description": "使用的LLM模型"
+    },
+    "tokensUsed": {
+      "type": ["integer", "null"],
+      "default": null,
+      "description": "消耗token数"
+    },
+    "rating": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 5,
+      "default": null,
+      "description": "用户评分1-5"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "创建时间"
+    }
+  },
+  "indexes": [
+    { "name": "userId", "fields": ["userId"] },
+    { "name": "userId_type_createdAt", "fields": ["userId", "type", "createdAt desc"] },
+    { "name": "createdAt", "fields": ["createdAt desc"] }
+  ]
+}

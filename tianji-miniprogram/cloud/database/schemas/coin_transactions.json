@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "coin_transactions",
+  "description": "天机小程序天机币流水表",
+  "type": "object",
+  "required": ["userId", "type", "amount", "balanceAfter", "description", "createdAt"],
+  "properties": {
+    "_id": {
+      "type": "string",
+      "description": "主键，自动生成"
+    },
+    "userId": {
+      "type": "string",
+      "description": "用户openid"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["recharge", "consume", "refund", "reward", "invite_bonus"],
+      "description": "流水类型"
+    },
+    "amount": {
+      "type": "integer",
+      "description": "数量（正数收入，负数支出）"
+    },
+    "balanceAfter": {
+      "type": "integer",
+      "description": "变动后余额"
+    },
+    "relatedOrderId": {
+      "type": ["string", "null"],
+      "default": null,
+      "description": "关联订单ID"
+    },
+    "relatedReadingId": {
+      "type": ["string", "null"],
+      "default": null,
+      "description": "关联解读ID"
+    },
+    "description": {
+      "type": "string",
+      "description": "描述（如'AI深度解读''每日签到''邀请奖励'）"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "创建时间"
+    }
+  },
+  "indexes": [
+    { "name": "userId_createdAt", "fields": ["userId", "createdAt desc"] },
+    { "name": "type", "fields": ["type"] }
+  ]
+}

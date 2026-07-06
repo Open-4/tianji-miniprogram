@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "community_posts",
+  "description": "天机小程序社区帖子表",
+  "type": "object",
+  "required": ["userId", "authorName", "content", "likeCount", "commentCount", "shareCount", "status", "createdAt", "updatedAt"],
+  "properties": {
+    "_id": {
+      "type": "string",
+      "description": "主键，自动生成"
+    },
+    "userId": {
+      "type": "string",
+      "description": "作者openid"
+    },
+    "authorName": {
+      "type": "string",
+      "description": "作者昵称（冗余存储）"
+    },
+    "authorAvatar": {
+      "type": "string",
+      "default": "",
+      "description": "作者头像（冗余存储）"
+    },
+    "content": {
+      "type": "string",
+      "minLength": 1,
+      "description": "正文内容"
+    },
+    "images": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [],
+      "description": "图片URL列表"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["讨论", "还愿", "分享", "打卡", "运势反馈"]
+      },
+      "default": [],
+      "description": "标签"
+    },
+    "likeCount": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "点赞数"
+    },
+    "commentCount": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "评论数"
+    },
+    "shareCount": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "分享数"
+    },
+    "isPinned": {
+      "type": "boolean",
+      "default": false,
+      "description": "是否置顶"
+    },
+    "isHidden": {
+      "type": "boolean",
+      "default": false,
+      "description": "是否隐藏（审核）"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["published", "hidden", "deleted"],
+      "default": "published",
+      "description": "帖子状态"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "创建时间"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "更新时间"
+    }
+  },
+  "indexes": [
+    { "name": "userId", "fields": ["userId"] },
+    { "name": "status_createdAt", "fields": ["status", "createdAt desc"] },
+    { "name": "likeCount", "fields": ["likeCount desc"] },
+    { "name": "tags_createdAt", "fields": ["tags", "createdAt desc"] }
+  ]
+}

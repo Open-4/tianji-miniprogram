@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "vip_info",
+  "description": "天机小程序VIP信息表",
+  "type": "object",
+  "required": ["userId", "level", "levelName", "totalRecharge", "totalConsume", "dailyFreeCount", "usedToday", "lastResetDate", "createdAt", "updatedAt"],
+  "properties": {
+    "_id": {
+      "type": "string",
+      "description": "主键，自动生成"
+    },
+    "userId": {
+      "type": "string",
+      "description": "用户openid（唯一）"
+    },
+    "level": {
+      "type": "integer",
+      "enum": [0, 1, 2, 3],
+      "default": 0,
+      "description": "等级 0普通 1白银 2黄金 3钻石"
+    },
+    "levelName": {
+      "type": "string",
+      "enum": ["普通用户", "白银会员", "黄金会员", "钻石会员"],
+      "default": "普通用户",
+      "description": "等级名称"
+    },
+    "expireAt": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "default": null,
+      "description": "到期时间"
+    },
+    "totalRecharge": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "累计充值金额（分）"
+    },
+    "totalConsume": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "累计消费金额（分）"
+    },
+    "dailyFreeCount": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 3,
+      "description": "每日免费解读次数"
+    },
+    "usedToday": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "今日已用免费次数"
+    },
+    "lastResetDate": {
+      "type": "string",
+      "description": "上次重置日期（YYYY-MM-DD）"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "创建时间"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "更新时间"
+    }
+  },
+  "indexes": [
+    { "name": "userId", "fields": ["userId"], "unique": true }
+  ]
+}
