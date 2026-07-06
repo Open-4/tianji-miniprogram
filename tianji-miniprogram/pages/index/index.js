@@ -1,5 +1,5 @@
-const baziUtil = require('../../utils/bazi');
-const store = require('../../utils/store');
+var baziUtil = require('../../utils/bazi');
+var store = require('../../utils/store');
 
 Page({
   data: {
@@ -24,17 +24,18 @@ Page({
     isLunar: false
   },
 
-  onLoad() {
-    const now = new Date();
-    const weekDays = ['日', '一', '二', '三', '四', '五', '六'];
-    const years = [];
-    for (let i = 1940; i <= 2026; i++) years.push(i + '年');
-    const months = [];
-    for (let i = 1; i <= 12; i++) months.push(i + '月');
-    const days = [];
-    for (let i = 1; i <= 31; i++) days.push(i + '日');
+  onLoad: function () {
+    var now = new Date();
+    var weekDays = ['日', '一', '二', '三', '四', '五', '六'];
+    var currentYear = now.getFullYear();
+    var years = [];
+    for (var i = 1940; i <= currentYear; i++) years.push(i + '年');
+    var months = [];
+    for (var m = 1; m <= 12; m++) months.push(m + '月');
+    var days = [];
+    for (var d = 1; d <= 31; d++) days.push(d + '日');
     this.setData({
-      today: `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 星期${weekDays[now.getDay()]}`,
+      today: currentYear + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日 星期' + weekDays[now.getDay()],
       yearRange: years,
       monthRange: months,
       dayRange: days
@@ -42,17 +43,24 @@ Page({
     this.checkBirthInfo();
   },
 
-  onShow() {
+  onShow: function () {
     this.checkBirthInfo();
   },
 
-  checkBirthInfo() {
-    const app = getApp();
+  onPullDownRefresh: function () {
+    if (this.data.hasBirthInfo) {
+      this.loadFortune();
+    }
+    wx.stopPullDownRefresh();
+  },
+
+  checkBirthInfo: function () {
+    var app = getApp();
     if (app.globalData.hasBirthInfo && app.globalData.birthInfo) {
       this.setData({ hasBirthInfo: true, birthInfo: app.globalData.birthInfo });
       this.loadFortune();
     } else {
-      const info = store.getUserBirthInfo();
+      var info = store.getUserBirthInfo();
       if (info) {
         app.globalData.birthInfo = info;
         app.globalData.hasBirthInfo = true;
@@ -64,83 +72,115 @@ Page({
     }
   },
 
-  showBirthInput() {
+  showBirthInput: function () {
     this.setData({ showBirthForm: true });
   },
 
-  hideBirthForm() {
+  hideBirthForm: function () {
     this.setData({ showBirthForm: false });
   },
 
-  saveBirthInfo() {
-    const { birthYear, birthMonth, birthDay, birthHour, isLunar } = this.data;
+  validateDate: function (year, month, day) {
+    if (!Number.isInteger(year) || year < 1940 || year > new Date().getFullYear()) return false;
+    if (!Number.isInteger(month) || month < 1 || month > 12) return false;
+    if (!Number.isInteger(day) || day < 1) return false;
+    var maxDay = new Date(year, month, 0).getDate();
+    if (day > maxDay) return false;
+    var inputDate = new Date(year, month - 1, day);
+    var today = new Date();
+    today.setHours(23, 59, 59, 999);
+    if (inputDate > today) return false;
+    return true;
+  },
+
+  saveBirthInfo: function () {
+    var birthYear = parseInt(this.data.birthYear);
+    var birthMonth = parseInt(this.data.birthMonth);
+    var birthDay = parseInt(this.data.birthDay);
+    var birthHour = parseInt(this.data.birthHour || 12);
+
     if (!birthYear || !birthMonth || !birthDay) {
       wx.showToast({ title: '请填写完整信息', icon: 'none' });
       return;
     }
-    const info = {
-      year: parseInt(birthYear),
-      month: parseInt(birthMonth),
-      day: parseInt(birthDay),
-      hour: parseInt(birthHour || 12),
-      isLunar: isLunar || false
+
+    if (!this.validateDate(birthYear, birthMonth, birthDay)) {
+      wx.showToast({ title: '日期不合法，请检查', icon: 'none' });
+      return;
+    }
+
+    var info = {
+      year: birthYear,
+      month: birthMonth,
+      day: birthDay,
+      hour: birthHour,
+      isLunar: this.data.isLunar || false
     };
     store.setUserBirthInfo(info);
     this.setData({ hasBirthInfo: true, birthInfo: info, showBirthForm: false });
     this.loadFortune();
   },
 
-  onYearChange(e) {
+  onYearChange: function (e) {
     this.setData({ birthYear: parseInt(this.data.yearRange[e.detail.value]) });
   },
-  onMonthChange(e) {
+  onMonthChange: function (e) {
     this.setData({ birthMonth: parseInt(e.detail.value) + 1 });
   },
-  onDayChange(e) {
+  onDayChange: function (e) {
     this.setData({ birthDay: parseInt(e.detail.value) + 1 });
   },
-  onHourChange(e) {
+  onHourChange: function (e) {
     this.setData({ birthHour: parseInt(e.detail.value) * 2 });
   },
-  onLunarChange(e) {
+  onLunarChange: function (e) {
     this.setData({ isLunar: e.detail.value.length > 0 });
   },
 
-  loadFortune() {
-    const info = this.data.birthInfo;
+  loadFortune: function () {
+    var info = this.data.birthInfo;
     if (!info) return;
 
-    const now = new Date();
-    const bazi = baziUtil.calculateBazi(info.year, info.month, info.day, info.hour);
-    const fortune = baziUtil.getFortuneFromBazi(bazi, now);
-    const yiJi = baziUtil.getYiJi(bazi, now);
+    this.setData({ loading: true });
 
-    this.setData({
-      baziResult: bazi,
-      fortune: fortune,
-      yiJi: yiJi
-    });
+    try {
+      var now = new Date();
+      var bazi = baziUtil.calculateBazi(info.year, info.month, info.day, info.hour);
+      var fortune = baziUtil.getFortuneFromBazi(bazi, now);
+      var yiJi = baziUtil.getYiJi(bazi, now);
 
-    store.addHistory({
-      type: 'daily_fortune',
-      bazi: bazi,
-      fortune: fortune
-    });
+      this.setData({
+        baziResult: bazi,
+        fortune: fortune,
+        yiJi: yiJi,
+        loading: false
+      });
+
+      store.addHistory({
+        type: 'daily_fortune',
+        bazi: bazi,
+        fortune: fortune
+      });
+    } catch (e) {
+      console.error('loadFortune error:', e);
+      this.setData({ loading: false });
+      wx.showToast({ title: '加载失败，请重试', icon: 'none' });
+    }
   },
 
-  goToAiReading() {
+  goToAiReading: function () {
     wx.navigateTo({ url: '/pages/ai-reading/ai-reading' });
   },
 
-  goToShareCard() {
+  goToShareCard: function () {
     wx.navigateTo({ url: '/pages/share-card/share-card' });
   },
 
-  goToBazi() {
+  goToBazi: function () {
     wx.switchTab({ url: '/pages/bazi/bazi' });
   },
 
-  onShareAppMessage() {
+  onShareAppMessage: function () {
     return {
       title: '天机 - AI智能运势，每日为你指点迷津',
       path: '/pages/index/index'

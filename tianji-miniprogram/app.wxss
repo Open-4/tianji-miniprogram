@@ -1,13 +1,14 @@
 page {
   background-color: #0f0f23;
   color: #e0e0e0;
-  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Source Han Sans CN', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 28rpx;
   line-height: 1.6;
 }
 
 .container {
   padding: 30rpx;
+  padding-bottom: calc(30rpx + env(safe-area-inset-bottom));
   min-height: 100vh;
   box-sizing: border-box;
 }
@@ -111,7 +112,10 @@ page {
 .star-rating {
   display: flex;
   align-items: center;
-  gap: 4rpx;
+}
+
+.star-rating .star + .star {
+  margin-left: 4rpx;
 }
 
 .star {
