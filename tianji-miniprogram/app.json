@@ -5,7 +5,9 @@
     "pages/community/community",
     "pages/profile/profile",
     "pages/ai-reading/ai-reading",
-    "pages/share-card/share-card"
+    "pages/share-card/share-card",
+    "pages/vip/vip",
+    "pages/recharge/recharge"
   ],
   "window": {
     "navigationBarBackgroundColor": "#1a1a2e",

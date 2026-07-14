@@ -1,0 +1,52 @@
+<view class="recharge-page">
+  <view class="balance-card">
+    <view class="balance-label">当前天机币</view>
+    <view class="balance-value">{{balance}}</view>
+    <view class="balance-hint">1元 = 10天机币</view>
+  </view>
+
+  <view class="packages-section">
+    <view class="section-title">选择充值套餐</view>
+    <view class="package-list">
+      <view class="package-item" wx:for="{{packages}}" wx:key="skuId">
+        <view class="package-coins">
+          <text class="coin-amount">{{item.coins}}</text>
+          <text class="coin-unit">天机币</text>
+          <view class="bonus-tag" wx:if="{{item.bonus}}">{{item.bonus}}</view>
+        </view>
+        <view class="package-buy" data-skuid="{{item.skuId}}" bindtap="recharge">
+          <text class="buy-price">¥{{item.price}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="usage-section">
+    <view class="section-title">天机币用途</view>
+    <view class="usage-list">
+      <view class="usage-item">
+        <text class="usage-name">AI深度解读</text>
+        <text class="usage-cost">30天机币/次</text>
+      </view>
+      <view class="usage-item">
+        <text class="usage-name">合婚报告</text>
+        <text class="usage-cost">20天机币/次</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="transactions-section" wx:if="{{transactions.length > 0}}">
+    <view class="section-title">最近交易</view>
+    <view class="transaction-list">
+      <view class="transaction-item" wx:for="{{transactions}}" wx:key="id">
+        <view class="txn-info">
+          <text class="txn-type">{{item.type === 'recharge' ? '充值' : item.type === 'consume' ? '消费' : '退款'}}</text>
+          <text class="txn-sku">{{item.skuId || ''}}</text>
+        </view>
+        <text class="txn-amount {{item.amount > 0 ? 'positive' : 'negative'}}">
+          {{item.amount > 0 ? '+' : ''}}{{item.amount}}
+        </text>
+      </view>
+    </view>
+  </view>
+</view>

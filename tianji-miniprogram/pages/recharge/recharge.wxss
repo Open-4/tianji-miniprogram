@@ -1,0 +1,168 @@
+.recharge-page {
+  min-height: 100vh;
+  background: #0f0f23;
+  color: #e0e0e0;
+  padding: 40rpx 30rpx;
+}
+
+.balance-card {
+  background: linear-gradient(135deg, #1a1a2e, #2a2a4e);
+  border-radius: 20rpx;
+  padding: 50rpx 40rpx;
+  text-align: center;
+  border: 2rpx solid #ffd700;
+}
+
+.balance-label {
+  font-size: 28rpx;
+  color: #8a8a9a;
+}
+
+.balance-value {
+  font-size: 72rpx;
+  font-weight: bold;
+  color: #ffd700;
+  margin: 16rpx 0;
+}
+
+.balance-hint {
+  font-size: 24rpx;
+  color: #8a8a9a;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ffd700;
+  margin: 40rpx 0 24rpx;
+}
+
+.package-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.package-item {
+  background: #1a1a2e;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.package-coins {
+  position: relative;
+}
+
+.coin-amount {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+.coin-unit {
+  font-size: 24rpx;
+  color: #8a8a9a;
+  margin-left: 8rpx;
+}
+
+.bonus-tag {
+  display: inline-block;
+  background: #ff6b6b;
+  color: #fff;
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+  margin-left: 12rpx;
+}
+
+.package-buy {
+  background: linear-gradient(135deg, #ffd700, #ffaa00);
+  padding: 16rpx 40rpx;
+  border-radius: 40rpx;
+}
+
+.buy-price {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1a1a2e;
+}
+
+.usage-section {
+  margin-top: 20rpx;
+}
+
+.usage-list {
+  background: #1a1a2e;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.usage-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #2a2a3e;
+}
+
+.usage-item:last-child {
+  border-bottom: none;
+}
+
+.usage-name {
+  font-size: 28rpx;
+  color: #e0e0e0;
+}
+
+.usage-cost {
+  font-size: 28rpx;
+  color: #ffd700;
+}
+
+.transactions-section {
+  margin-top: 20rpx;
+}
+
+.transaction-list {
+  background: #1a1a2e;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #2a2a3e;
+}
+
+.transaction-item:last-child {
+  border-bottom: none;
+}
+
+.txn-type {
+  font-size: 28rpx;
+  color: #e0e0e0;
+}
+
+.txn-sku {
+  font-size: 24rpx;
+  color: #8a8a9a;
+  margin-left: 12rpx;
+}
+
+.txn-amount {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.txn-amount.positive {
+  color: #4caf50;
+}
+
+.txn-amount.negative {
+  color: #ff6b6b;
+}
