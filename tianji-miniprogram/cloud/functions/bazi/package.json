@@ -1,0 +1,9 @@
+{
+  "name": "bazi",
+  "version": "1.0.0",
+  "description": "八字计算云函数 - 四柱/五行/纳音/日主分析",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
